@@ -1,0 +1,70 @@
+
+\documentclass[12pt]{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+
+\title{\textbf{Math Nuggets for GEN AI} \\ \vspace{0.5cm} Binary Cross-Entropy (BCE) Loss and its Connection to Maximum Likelihood Estimation (MLE)}
+\author{By Dr. Anish Roychowdhury, Plaksha University}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section*{Introduction}
+Binary Cross-Entropy (BCE) is a fundamental loss function used in binary classification tasks, particularly in deep learning and logistic regression. It measures the difference between the predicted probabilities and the actual class labels.
+
+\section*{1. Binary Cross-Entropy Loss}
+Given:
+\begin{itemize}
+    \item True label $y \in \{0,1\}$
+    \item Model prediction $\hat{y} = P(y=1|x;\theta)$ (output of a sigmoid function)
+\end{itemize}
+
+The BCE loss for a single data point is:
+\begin{equation}
+\mathcal{L}(y, \hat{y}) = -\big[y \log(\hat{y}) + (1-y) \log(1-\hat{y})\big]
+\end{equation}
+
+For $N$ samples:
+\begin{equation}
+\mathcal{L}_{total} = -\frac{1}{N} \sum_{i=1}^{N} \big[y_i \log(\hat{y}_i) + (1-y_i) \log(1-\hat{y}_i)\big]
+\end{equation}
+
+\subsection*{Intuition}
+\begin{itemize}
+    \item If $y = 1$, loss is $-\log(\hat{y})$, penalizing low predicted probability for the positive class.
+    \item If $y = 0$, loss is $-\log(1-\hat{y})$, penalizing high predicted probability for the negative class.
+\end{itemize}
+
+\section*{2. Connection to Maximum Likelihood Estimation (MLE)}
+BCE arises naturally when assuming that data is generated from a Bernoulli distribution.
+
+\subsection*{Step 1: Bernoulli Likelihood}
+\begin{equation}
+P(y|x;\theta) = \hat{y}^y (1-\hat{y})^{(1-y)}
+\end{equation}
+
+\subsection*{Step 2: Likelihood for $N$ samples}
+\begin{equation}
+\mathcal{L}(\theta) = \prod_{i=1}^{N} \hat{y}_i^{y_i} (1-\hat{y}_i)^{(1-y_i)}
+\end{equation}
+
+\subsection*{Step 3: Log-Likelihood}
+\begin{equation}
+\log \mathcal{L}(\theta) = \sum_{i=1}^{N} \big[y_i \log(\hat{y}_i) + (1-y_i) \log(1-\hat{y}_i)\big]
+\end{equation}
+
+\subsection*{Step 4: Negative Log-Likelihood (NLL)}
+To maximize likelihood, minimize the negative log-likelihood:
+\begin{equation}
+-\log \mathcal{L}(\theta) = -\sum_{i=1}^{N} \big[y_i \log(\hat{y}_i) + (1-y_i) \log(1-\hat{y}_i)\big]
+\end{equation}
+
+\noindent This is exactly the BCE loss (apart from normalization by $N$).
+
+\section*{Key Insight}
+Minimizing BCE is mathematically equivalent to performing MLE for a Bernoulli-distributed target variable. Thus, BCE serves as a principled and theoretically grounded loss function.
+
+\end{document}
